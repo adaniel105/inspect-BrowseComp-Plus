@@ -1,0 +1,55 @@
+browsecomp-plus
+Copyright (c) 2026 Daniel Akinola
+
+This product is licensed under the MIT License (see `LICENSE`). Major parts of
+the code and data come from the projects below. Their license texts are in
+`third-party-licenses/`.
+
+---
+
+inspect_evals - BrowseComp
+Copyright (c) 2024 UK AI Security Institute
+License: MIT (third-party-licenses/inspect_evals-LICENSE.txt)
+Source: https://github.com/UKGovernmentBEIS/inspect_evals/tree/a243875e33bcfdf40487a6722c74d6d6f76cf358/src/inspect_evals/browse_comp
+
+Included in:
+  - src/browsecomp_plus/browsecomp_plus.py: grader parsing, calibration,
+    task/solver/scorer structure
+  - src/browsecomp_plus/prompts.py: GRADER_TEMPLATE
+  - tests/browsecomp_plus/test_browsecomp_plus.py: grader/calibration tests
+
+The decryption helpers and grader format came from openai/simple-evals and
+centerforaisafety/hle (MIT); see `third-party-licenses/`.
+
+---
+
+BrowseComp-Plus
+Copyright (c) 2025 texttron
+License: MIT (third-party-licenses/BrowseComp-Plus-LICENSE.txt)
+Data license: MIT (third-party-licenses/BrowseComp-Plus-DATA-LICENSE.txt)
+Source: https://github.com/texttron/BrowseComp-Plus/tree/046949032b0328319cc9a02663a759ec601d9402
+
+Included in:
+  - src/browsecomp_plus/prompts.py: search, get-document and oracle prompts
+  - src/browsecomp_plus/utils.py: DEFAULT_CANARY and retrieval-docid parsing
+  - src/browsecomp_plus/searcher.py: BaseSearcher interface and tool
+    descriptions; the SQLite BM25 searcher is ours
+  - src/browsecomp_plus/browsecomp_plus.py: citation and RMS calibration
+    metrics
+  - data: Tevatron/browsecomp-plus and browsecomp-plus-corpus (MIT; downloaded
+    at runtime, not redistributed)
+
+---
+
+inspect-evals-template
+Copyright (c) 2025
+License: MIT (third-party-licenses/inspect-evals-template-LICENSE.txt)
+Source: https://github.com/Generality-Labs/inspect-evals-template/tree/b4babf21d7c956c86969b35b4640bc85cfa9f8ab
+
+Included in: the repository scaffolding, CI, Makefile, examples,
+tests/conftest.py and agent_artefacts.
+
+---
+
+Runtime dependency licenses are in `third-party-licenses/`; versions are
+pinned in `pyproject.toml` and `uv.lock`.

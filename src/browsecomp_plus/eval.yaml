@@ -1,0 +1,16 @@
+title: "BrowseComp-Plus: A More Fair and Transparent Evaluation Benchmark of Deep-Research Agent"
+description: |
+  A benchmark for deep-research agents that replaces BrowseComp's live web search with a fixed, curated corpus of ~100K human-verified documents. Each of its 830 queries carries human-verified evidence and gold documents and mined hard negatives, so retrieval and reasoning can be measured separately.
+arxiv: https://arxiv.org/abs/2508.06600
+group: Assistants
+contributors:
+  - adaniel105
+version: "1-A"
+tasks:
+  - name: browsecomp_plus
+    dataset_samples: 830
+tags:
+  - Agent
+metadata:
+  requires:
+    internet: true
