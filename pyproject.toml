@@ -8,11 +8,14 @@ version = "0.1.0"
 description = "Extending the original BrowseComp benchmark by evaluating LLM responses against a fixed, curated corpus of ~100K human-verified documents"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE", "NOTICE", "third-party-licenses/*"]
 authors = [{ name = "Daniel Akinola", email = "dakinola18@gmail.com" }]
 requires-python = ">=3.12"
 dependencies = [
-    "inspect_ai>=0.3.262",
+    "inspect_ai==0.3.290",
     "inspect-evals-utils[huggingface]==0.3.0",
+    "pyarrow==26.0.1",
+    "pre-commit>=4.7.0",
 ]
 
 [project.urls]

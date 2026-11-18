@@ -116,7 +116,7 @@ def test_load_samples_limits_and_decrypts(monkeypatch: pytest.MonkeyPatch) -> No
         "evidence_docs": [{"docid": encrypt("1"), "text": "", "url": ""}],
         "gold_docs": [{"docid": encrypt("1"), "text": "", "url": ""}],
     }
-    monkeypatch.setattr(utils_module, "load_dataset", lambda *args, **kwargs: iter([record]))
+    monkeypatch.setattr(utils_module, "iter_query_records", lambda num_samples=None: iter([record]))
 
     samples = utils_module.load_samples(num_samples=1)
 
@@ -134,7 +134,7 @@ def test_load_samples_rejects_wrong_query_count(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     utils_module = importlib.import_module("browsecomp_plus.utils")
-    monkeypatch.setattr(utils_module, "load_dataset", lambda *args, **kwargs: iter([]))
+    monkeypatch.setattr(utils_module, "iter_query_records", lambda num_samples=None: iter([]))
 
     with pytest.raises(ValueError, match="Expected 830"):
         utils_module.load_samples()
@@ -369,6 +369,9 @@ def test_end_to_end_with_mock_model(monkeypatch: pytest.MonkeyPatch) -> None:
     assert_eval_success(log, expected_sample_count=2)
     assert log.samples is not None
     assert all(s.scores is not None for s in log.samples)
+    # The solver must copy the agent transcript back into the task state, not
+    # just the final completion, or scorers cannot see tool calls.
+    assert all(len(s.messages) > 1 for s in log.samples)
     assert log.results is not None
     [result] = log.results.scores
     assert result.metrics["browsecomp_plus_accuracy"].value == pytest.approx(1.0)

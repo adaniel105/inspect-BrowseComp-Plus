@@ -345,6 +345,8 @@ source = { editable = "." }
 dependencies = [
     { name = "inspect-ai" },
     { name = "inspect-evals-utils", extra = ["huggingface"] },
+    { name = "pre-commit" },
+    { name = "pyarrow" },
 ]
 
 [package.dev-dependencies]
@@ -366,8 +368,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "inspect-ai", specifier = ">=0.3.262" },
+    { name = "inspect-ai", specifier = "==0.3.290" },
     { name = "inspect-evals-utils", extras = ["huggingface"], specifier = "==0.3.0" },
+    { name = "pre-commit", specifier = ">=4.7.0" },
+    { name = "pyarrow", specifier = "==26.0.1" },
 ]
 
 [package.metadata.requires-dev]
