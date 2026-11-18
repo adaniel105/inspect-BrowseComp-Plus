@@ -77,7 +77,7 @@ See [src/browsecomp_plus/README.md](src/browsecomp_plus/README.md).
 
 ## License and attribution
 
-MIT, Copyright (c) 2026 Daniel Akinola. This eval adapts code, prompts and
+MIT, Copyright (c) 2026 adaniel105. This eval adapts code, prompts and
 metric definitions from MIT-licensed projects. The per-file mapping and full
 license texts are in [NOTICE](NOTICE) and
 [third-party-licenses/](third-party-licenses/). The BrowseComp-Plus datasets
