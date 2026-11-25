@@ -12,7 +12,7 @@ license-files = ["LICENSE", "NOTICE", "third-party-licenses/*"]
 authors = [{ name = "Daniel Akinola", email = "dakinola18@gmail.com" }]
 requires-python = ">=3.12"
 dependencies = [
-    "inspect_ai==0.3.290",
+    "inspect_ai==0.3.291",
     "inspect-evals-utils[huggingface]==0.3.0",
     "pyarrow==26.0.1",
     "pre-commit>=4.7.0",
@@ -40,7 +40,7 @@ dev = [
     "pytest-dotenv",
     "pytest-inspect-evals[huggingface]==0.4.0",
     "pytest-mock",
-    "ruff==0.17.4",
+    "ruff==0.17.5",
 ]
 
 [tool.setuptools.packages.find]
