@@ -25,6 +25,17 @@ Put `INSPECT_EVAL_MODEL` and your API keys in a `.env` file (it is git-ignored) 
 
 The dev dependencies include the `anthropic` and `openai` SDKs. Inspect needs one package per model provider, so add the package for any other provider with `uv add --dev <package>`; Inspect's error message names the package when it is missing.
 
+## Running on Colab with a local model
+
+[`notebooks/browsecomp_plus_colab.ipynb`](notebooks/browsecomp_plus_colab.ipynb) pulls this
+repository, downloads the fixed corpus, downloads a Hugging Face model, serves it locally with
+vLLM, and runs the eval against `http://127.0.0.1:8000`. The agent and judge are local; no
+OpenRouter or other hosted model API is used. It needs a Colab **GPU** runtime (A100 or L4
+recommended; a T4 can run a <=4B model). A full 830-query run is a long job, so the notebook
+defaults to a reproducible 50-query subset and explains what to record when publishing logs.
+If this repository is private, add a read-only GitHub token as the Colab secret
+`GITHUB_TOKEN` before running the clone cell.
+
 ## Checks and tests
 
 ```bash
@@ -41,6 +52,7 @@ src/browsecomp_plus/        task, prompts, utils, searcher, eval.yaml, README.md
 tests/browsecomp_plus/      its tests
 src/examples/            gpqa, agentic, llm_judge: worked examples, see Examples below
 tests/examples/          their tests
+notebooks/               Colab notebook for a local-model run (vLLM, no hosted API)
 agent_artefacts/trajectory_analysis/inspect_scout/   Scout scanners for the transcript audit
 NOTICE, third-party-licenses/   attribution and license texts for adapted code and data
 ```

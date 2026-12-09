@@ -6,6 +6,7 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
+vllm-venv/
 
 # Packaging / build artifacts
 build/
@@ -16,6 +17,7 @@ dist/
 # Tool caches
 .pytest_cache/
 .ruff_cache/
+.ipynb_checkpoints/
 
 # Local env / secrets: never commit API keys
 .env
@@ -27,6 +29,10 @@ dist/
 
 # Eval / run output
 logs/
+# Local notebook artifacts (the Colab notebook uses /content instead)
+browsecomp-cache/
+browsecomp-logs/
+models/
 
 # Agent artefacts: only the Scout scanners are tracked, never their outputs
 agent_artefacts/*
