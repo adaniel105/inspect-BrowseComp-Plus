@@ -3,7 +3,7 @@
 _commit: v2.0.0
 _src_path: gh:Generality-Labs/inspect-evals-template
 author_email: dakinola18@gmail.com
-author_name: Daniel Akinola
+author_name: @adaniel105
 eval_description: Extending the original BrowseComp benchmark by evaluating LLM responses
     against a fixed, curated corpus of ~100K human-verified documents
 eval_name: browsecomp-plus
